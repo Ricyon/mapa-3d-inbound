@@ -101,7 +101,7 @@ function makeInput(row,field){
  else{input.placeholder='Digite ou cole';input.autocapitalize='characters';}
  input.addEventListener('input',()=>{row[field]=input.value;updateRow(row);updateCounts();saveDraft();});
  input.addEventListener('blur',()=>{if(field==='code'){row.code=keyOf(row.code);input.value=row.code;updateRow(row);saveDraft();}});
- input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const i=rows.indexOf(row);if(field==='code'){document.getElementById('row-'+row.id)?.querySelector('.qty-input')?.focus();}else{if(i===rows.length-1)addEmpty(false);document.getElementById('row-'+rows[i+1].id)?.querySelector('.code-input')?.focus();}}});
+ input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const i=rows.indexOf(row);if(field==='code'){document.getElementById('row-'+row.id)?.querySelector('.qty-input')?.focus();}else{if(i===rows.length-1)addEmpty(false);const next=rows[i+1];if(next)document.getElementById('row-'+next.id)?.querySelector('.code-input')?.focus();}}});
  input.addEventListener('paste',e=>{
   if(field!=='code')return;
   const text=e.clipboardData?.getData('text/plain')||'';
@@ -126,7 +126,7 @@ function makeRow(row,i){
 function updateRow(row){
  const tr=document.getElementById('row-'+row.id);if(!tr)return;
  const result=lookup(row.code);const desc=tr.querySelector('.description');const pos=tr.querySelector('.addresses');
- tr.classList.toggle('blank-row',!keyOf(row.code)&&!row.qty.trim());
+ tr.classList.toggle('blank-row',!keyOf(row.code));
  desc.textContent=result.description||'—';desc.className='description'+(result.state==='missing'?' missing-text':result.state==='found'?'':' pending');
  pos.replaceChildren();if(result.positions.length){for(const address of result.positions)pos.append(make('span','address',address));}else pos.append(make('span','pending',result.state==='missing'?'Não encontrado':'—'));
  tr.querySelector('.code-print').textContent=keyOf(row.code);tr.querySelector('.qty-print').textContent=row.qty.trim();
