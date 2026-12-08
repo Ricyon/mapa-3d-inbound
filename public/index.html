@@ -226,6 +226,15 @@
             #sideDrawer.open { transform:translateY(0) !important; }
             .drawer-nav-v2 { padding:.5rem .75rem; }
         }
+        /* Acesso à tela independente de consulta em lote. */
+        @media (max-width: 768px) {
+            header > div:last-child { grid-template-columns: repeat(4,minmax(0,1fr)) !important; }
+            header > div:last-child button { min-width:0 !important; gap:.25rem !important; }
+        }
+        @media (max-width: 430px) {
+            header > div:last-child button { padding:.58rem .12rem !important; }
+            header > div:last-child button svg, header > div:last-child button i { display:none !important; }
+        }
     </style>
 </head>
 <body class="select-none">
@@ -276,6 +285,10 @@
             <button id="toggleHeatmapBtn" class="px-3.5 py-2.5 glass-card hover:bg-slate-800 text-slate-200 text-xs font-medium rounded-xl transition-all flex items-center gap-2 border border-slate-700/60">
                 <i data-lucide="flame" class="w-4 h-4 text-amber-400"></i>
                 <span id="heatmapBtnText">Modo Calor</span>
+            </button>
+            <button id="materialListBtn" type="button" onclick="window.location.href='/lista-materiais.html'" title="Consultar vários materiais e preparar uma lista para impressão" class="px-3 py-2.5 glass-card hover:bg-slate-800 text-slate-200 text-xs font-medium rounded-xl transition-all flex items-center gap-2 border border-slate-700/60">
+                <i data-lucide="list-checks" class="w-4 h-4 text-amber-400"></i>
+                <span>Lista</span>
             </button>
             <button id="uploadExcelBtn" class="px-3.5 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold rounded-xl transition-all shadow-lg shadow-emerald-600/20 flex items-center gap-2">
                 <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
